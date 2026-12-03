@@ -1,6 +1,9 @@
 # Vercel local project link
 .vercel
 
+# Vercel environment file (contains secrets)
+.env*
+
 # Dependencies
 node_modules/
 
