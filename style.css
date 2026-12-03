@@ -1561,6 +1561,176 @@ textarea.form-control {
 }
 
 /* --------------------------------------------------------------------------
+   Designers / site credits
+   -------------------------------------------------------------------------- */
+
+.designers {
+  overflow: hidden;
+  padding: 88px 0;
+  border-top: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.62), transparent 58%),
+    var(--cream);
+}
+
+.designers::before {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(92deg, rgba(18, 59, 39, 0.028) 0 1px, transparent 1px 20px);
+  content: "";
+  pointer-events: none;
+}
+
+.designers .container {
+  position: relative;
+  z-index: 1;
+}
+
+.designers-shell {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: center;
+}
+
+.designers-intro {
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line);
+}
+
+.designers-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 0.9rem;
+  color: var(--wood-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.designers-kicker::before {
+  width: 26px;
+  height: 1px;
+  background: var(--wood);
+  content: "";
+}
+
+.designers .display-title {
+  font-size: clamp(2.3rem, 4vw, 3.5rem);
+}
+
+.designers-lead {
+  max-width: 360px;
+  margin: 1.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.72;
+}
+
+.designers-people {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.designer-card {
+  display: grid;
+  grid-template-columns: 154px minmax(0, 1fr);
+  gap: 1.45rem;
+  align-items: center;
+  padding: 0.9rem 1.15rem 0.9rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.52);
+  box-shadow: 0 10px 28px rgba(18, 59, 39, 0.045);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.designer-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(166, 106, 63, 0.38);
+  background: var(--white);
+  box-shadow: var(--shadow-soft);
+}
+
+.designer-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1.18;
+  border-radius: 12px 12px 12px 40px;
+  background: var(--cream-deep);
+}
+
+.designer-photo::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(0deg, rgba(9, 32, 20, 0.28), transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.designer-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 8%;
+  transition: transform 0.65s ease;
+}
+
+.designer-card:hover .designer-photo img {
+  transform: scale(1.045);
+}
+
+.designer-index {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.55rem;
+  z-index: 1;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(18, 59, 39, 0.82);
+  color: var(--cream);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.designer-body {
+  min-width: 0;
+}
+
+.designer-role {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--wood-dark);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.designer-body h3 {
+  margin: 0;
+  color: var(--forest);
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 1.8vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.designer-credentials {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.58;
+}
+
+/* --------------------------------------------------------------------------
    Floating controls & lightbox
    -------------------------------------------------------------------------- */
 
@@ -2163,6 +2333,10 @@ textarea.form-control {
 }
 
 @media (max-width: 575.98px) {
+  .row.g-5 {
+    --bs-gutter-x: 2.5rem;
+  }
+
   .brand-text strong {
     font-size: 0.9rem;
   }
@@ -2213,6 +2387,86 @@ textarea.form-control {
   .lightbox-nav {
     width: 40px;
     height: 40px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .designers {
+    padding: 74px 0;
+  }
+
+  .designers-shell {
+    grid-template-columns: 1fr;
+    gap: 2.4rem;
+    align-items: start;
+  }
+
+  .designers-intro {
+    max-width: 640px;
+  }
+
+  .designers-people {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .designers {
+    padding: 64px 0;
+  }
+
+  .designers-intro {
+    padding-top: 0.95rem;
+  }
+
+  .designers .display-title {
+    font-size: clamp(2.2rem, 8.6vw, 3rem);
+  }
+
+  .designers-lead {
+    max-width: 100%;
+    font-size: 0.9rem;
+  }
+
+  .designer-card {
+    grid-template-columns: 128px minmax(0, 1fr);
+    gap: 1.15rem;
+    padding: 0.8rem;
+  }
+
+  .designer-photo {
+    border-radius: 10px 10px 10px 32px;
+  }
+
+  .designer-credentials {
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .designers-kicker {
+    font-size: 0.66rem;
+  }
+
+  .designer-card {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 0.95rem;
+    border-radius: 16px;
+  }
+
+  .designer-body h3 {
+    font-size: 1.28rem;
+  }
+
+  .designer-credentials {
+    font-size: 0.72rem;
+    line-height: 1.5;
+  }
+
+  .designer-index {
+    width: 24px;
+    height: 24px;
+    font-size: 0.54rem;
   }
 }
 
