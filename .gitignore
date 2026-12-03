@@ -7,6 +7,9 @@
 # Dependencies
 node_modules/
 
+# Local build/test files
+_tmp/
+
 # OS files
 .DS_Store
 Thumbs.db
